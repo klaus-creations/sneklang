@@ -40,3 +40,22 @@ snek_object_t *new_snek_string(char *val) {
 
     return obj;
 }
+
+snek_object_t *new_snek_vector3(
+    snek_object_t *x, snek_object_t *y, snek_object_t *z
+){
+
+    if (x == NULL || y == NULL || z || NULL) {
+        return NULL;
+    }
+    snek_object_t *obj = malloc(sizeof(snek_object_t));
+
+    if (obj == NULL) { return NULL; }
+
+    obj->kind = VECTOR3;
+    obj->data.v_vector3.x = x;
+    obj->data.v_vector3.y = y;
+    obj->data.v_vector3.z = z;
+
+    return obj;
+}
