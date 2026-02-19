@@ -118,3 +118,22 @@ snek_object_t *snek_array_get(snek_object_t *snek_obj, size_t index) {
 
     return snek_obj->data.v_array.elements[index];
 }
+
+int snek_obj_length(snek_object_t *snek_obj) {
+    if (snek_obj == NULL) {
+        return -1;
+    }
+
+    switch (snek_obj->kind) {
+        case INTEGER: return 1;
+        case FLOAT: return 1;
+        case STRING: return strlen(snek_obj->data.v_string);
+        case VECTOR3: return 3;
+        case ARRAY: return snek_obj->data.v_array.size;
+
+        default: return -1;
+    }
+
+
+    return 1;
+}
