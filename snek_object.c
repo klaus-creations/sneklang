@@ -2,6 +2,7 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
+#include "stdbool.h"
 
 snek_object_t *new_snek_integer (int val) {
     snek_object_t *obj = malloc(sizeof(snek_object_t));
@@ -61,6 +62,7 @@ snek_object_t *new_snek_vector3(
     return obj;
 }
 
+// Implementation for an array
 snek_object_t *new_snek_array (size_t size) {
     snek_object_t *obj = malloc(sizeof(snek_object_t));
 
@@ -81,4 +83,22 @@ snek_object_t *new_snek_array (size_t size) {
     obj->data.v_array = arr;
 
     return obj;
+}
+
+// Setting an element to an array
+bool snek_array_set(snek_object_t *snek_obj, size_t index, snek_object_t *value) {
+    if (snek_obj == NULL || value == NULL) {
+        return false;
+    }
+
+    if (snek_obj->kind != ARRAY) {
+        return false;
+    }
+
+    if (snek_obj->data.v_array.size <= index) {
+        return false;
+    }
+
+    snek_obj->data.v_array.elements[index] = value;
+    return true;
 }
