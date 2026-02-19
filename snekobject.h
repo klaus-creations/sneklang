@@ -1,4 +1,5 @@
 // We will define it later on
+#include <stddef.h>
 typedef struct SnekObject snek_object_t;
 
 typedef struct {
@@ -8,11 +9,17 @@ typedef struct {
 
 } snek_vector_t;
 
+typedef struct {
+    size_t size;
+    snek_object_t **elements;
+} snek_array_t;
+
 typedef enum {
     INTEGER,
     FLOAT,
     STRING,
-    VECTOR3
+    VECTOR3,
+    ARRAY
 } snek_object_kind_t;
 
 typedef union {
@@ -20,6 +27,7 @@ typedef union {
     float v_float;
     char *v_string;
     snek_vector_t v_vector3;
+    snek_array_t v_array;
 } snek_object_data_t;
 
 
