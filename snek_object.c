@@ -102,3 +102,19 @@ bool snek_array_set(snek_object_t *snek_obj, size_t index, snek_object_t *value)
     snek_obj->data.v_array.elements[index] = value;
     return true;
 }
+
+snek_object_t *snek_array_get(snek_object_t *snek_obj, size_t index) {
+    if (snek_obj == NULL) {
+        return false;
+    }
+
+    if (snek_obj->kind != ARRAY) {
+        return false;
+    }
+
+    if (snek_obj->data.v_array.size <= index) {
+        return false;
+    }
+
+    return snek_obj->data.v_array.elements[index];
+}
