@@ -137,3 +137,9 @@ int snek_obj_length(snek_object_t *snek_obj) {
 
     return 1;
 }
+
+snek_object_t *snek_add(snek_object_t *a, snek_object_t *b) {
+    if (a == NULL || b == NULL) {
+        return NULL;
+    }
+}
